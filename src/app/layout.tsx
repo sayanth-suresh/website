@@ -23,6 +23,11 @@ export async function generateMetadata(): Promise<Metadata> {
     metadataBase: new URL(baseUrl),
     applicationName: "EVION Charging",
     category: "Electric Vehicle Charging Infrastructure",
+    icons: {
+      icon: [{ url: "/images/evion-logo.png?v=2", type: "image/png" }],
+      shortcut: "/images/evion-logo.png?v=2",
+      apple: "/images/evion-logo.png?v=2",
+    },
     title: {
       default: content.brand.siteTitle,
       template: "%s | EVION Charging",

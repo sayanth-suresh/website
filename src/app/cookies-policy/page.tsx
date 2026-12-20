@@ -45,7 +45,7 @@ export default function CookiesPolicyPage() {
             Cookies Policy
           </h1>
 
-          <p className="text-sm sm:text-base text-white/90 leading-relaxed max-w-3xl text-justify">
+          <p className="text-sm sm:text-base text-white/90 leading-relaxed max-w-3xl">
             This Cookies Policy explains how EVION Mobility Network Ltd (&ldquo;EVION&rdquo;) uses
             cookies and similar browser technologies when you visit our website, explore charging
             hubs, or submit partner enquiries.
@@ -78,7 +78,7 @@ export default function CookiesPolicyPage() {
                   1. What Are Cookies?
                 </h2>
               </div>
-              <p className="text-sm sm:text-base text-neutral-600 leading-relaxed text-justify">
+              <p className="text-sm sm:text-base text-neutral-600 leading-relaxed">
                 Cookies are small text files stored on your browser or device when you load a
                 website. They help keep pages secure, remember interactive selections during a visit,
                 and support embedded tools such as live station maps.
@@ -104,7 +104,7 @@ export default function CookiesPolicyPage() {
                   2. Types of Cookies We Use
                 </h2>
               </div>
-              <ul className="list-disc pl-6 space-y-3 text-sm sm:text-base text-neutral-600 leading-relaxed text-justify marker:text-[#00b4d8]">
+              <ul className="list-disc pl-6 space-y-3 text-sm sm:text-base text-neutral-600 leading-relaxed marker:text-[#00b4d8]">
                 <li>
                   <strong className="text-[#06283d]">Strictly Necessary &amp; Security Cookies:</strong>{" "}
                   Used to protect site integrity, prevent cross-site request forgery, enforce rate
@@ -143,7 +143,7 @@ export default function CookiesPolicyPage() {
                   3. Third-Party Map &amp; Service Providers
                 </h2>
               </div>
-              <p className="text-sm sm:text-base text-neutral-600 leading-relaxed text-justify">
+              <p className="text-sm sm:text-base text-neutral-600 leading-relaxed">
                 Our station locator and Contact page embed interactive Google Maps to display Kerala
                 charging hub coordinates and directions. When rendered, Google Maps may store service
                 and security cookies governed by Google&apos;s own privacy and cookie policies.
@@ -169,7 +169,7 @@ export default function CookiesPolicyPage() {
                   4. Managing Cookies in Your Browser
                 </h2>
               </div>
-              <p className="text-sm sm:text-base text-neutral-600 leading-relaxed text-justify">
+              <p className="text-sm sm:text-base text-neutral-600 leading-relaxed">
                 You can view, block, or delete cookies at any time through your web browser settings
                 (such as Chrome, Safari, Edge, or Firefox). Note that disabling essential or
                 third-party map cookies may affect embedded map loading or interactive form behaviour.
@@ -197,7 +197,7 @@ export default function CookiesPolicyPage() {
                   5. Questions About This Policy
                 </h2>
               </div>
-              <p className="text-sm sm:text-base text-neutral-600 leading-relaxed text-justify">
+              <p className="text-sm sm:text-base text-neutral-600 leading-relaxed">
                 For any questions regarding cookies or data handling, please contact our team at{" "}
                 <a
                   href="mailto:Info@evioncharging.com"

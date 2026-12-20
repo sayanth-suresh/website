@@ -14,6 +14,7 @@ import {
   ShoppingBag,
   BedDouble,
   ExternalLink,
+  User,
 } from "lucide-react";
 import PaperCutBox from "@/components/PaperCutBox";
 import FloatingHeader from "@/components/FloatingHeader";
@@ -504,14 +505,14 @@ export default function AboutPage() {
                     className="w-full aspect-[3/4]"
                     matColorClass="bg-[#f1f6fa]"
                   >
-                    <Image
-                      src={about.founder.imageUrl}
-                      alt={`${about.founder.name} — ${about.founder.role}, EVION Charging`}
-                      fill
-                      sizes="(max-width: 768px) 340px, 380px"
-                      className="object-cover object-top"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-transparent pointer-events-none" />
+                    <div className="w-full h-full bg-[#e6eff5] border-2 border-dashed border-[#00b4d8]/45 flex flex-col items-center justify-center gap-3 text-[#06283d]/60">
+                      <div className="w-16 h-16 rounded-full bg-white/80 border border-[#00b4d8]/35 flex items-center justify-center shadow-xs">
+                        <User className="w-7 h-7 text-[#00b4d8]" />
+                      </div>
+                      <span className="text-xs font-sans font-bold uppercase tracking-[0.18em]">
+                        Founder Photo
+                      </span>
+                    </div>
                   </TornSilhouetteCutout>
 
                   {/* Slanted Paper Strip Nameplate Cutting Across Base */}
@@ -847,16 +848,14 @@ export default function AboutPage() {
                         {/* Open Typographic Promise Statement */}
                         <div className="flex-1 max-w-2xl w-full">
                           <h3
-                            className={`font-display font-black text-3xl sm:text-4xl lg:text-5xl uppercase tracking-tight leading-none ${
-                              item.alignRight ? "md:text-right" : "text-left"
-                            } ${item.textDark ? "text-neutral-800" : "text-white"}`}
+                            className={`font-display font-black text-3xl sm:text-4xl lg:text-5xl uppercase tracking-tight leading-none ${item.alignRight ? "md:text-right" : "text-left"
+                              } ${item.textDark ? "text-neutral-800" : "text-white"}`}
                           >
                             {item.title}
                           </h3>
                           <p
-                            className={`text-sm sm:text-base font-medium mt-2.5 leading-relaxed text-left ${
-                              item.alignRight ? "md:text-right" : ""
-                            } ${item.textDark ? "text-neutral-600" : "text-white/95"}`}
+                            className={`text-sm sm:text-base font-medium mt-2.5 leading-relaxed text-left ${item.alignRight ? "md:text-right" : ""
+                              } ${item.textDark ? "text-neutral-600" : "text-white/95"}`}
                           >
                             {item.line}
                           </p>

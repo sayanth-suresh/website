@@ -11,6 +11,7 @@ import {
   ShieldCheck,
   Building2,
   ChevronRight,
+  User,
 } from "lucide-react";
 import TornPaperEdge, { TORN_TOP_LINE_PATH, getTornTopClipPath } from "@/components/TornPaperEdge";
 import PaperCutBox from "@/components/PaperCutBox";
@@ -1000,24 +1001,15 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
                 </div>
               </div>
 
-              {/* Right Column: Founder Portrait Seamlessly Blended & Grounded in Sky-Blue Zone */}
+              {/* Right Column: Empty Founder Portrait Frame Ready for Photo */}
               <div className="relative w-full max-w-[300px] sm:max-w-[340px] md:max-w-[380px] lg:max-w-[420px] xl:max-w-[460px] shrink-0 self-center lg:self-end pb-12 sm:pb-14 lg:pb-20 flex flex-col items-center reveal-zoom fade-delay-2 group">
-                <div
-                  className="relative w-full aspect-[3/4] overflow-hidden"
-                  style={{
-                    WebkitMaskImage:
-                      "radial-gradient(ellipse 76% 90% at 50% 62%, #000000 54%, rgba(0,0,0,0.85) 70%, transparent 98%)",
-                    maskImage:
-                      "radial-gradient(ellipse 76% 90% at 50% 62%, #000000 54%, rgba(0,0,0,0.85) 70%, transparent 98%)",
-                  }}
-                >
-                  <Image
-                    src={home.mindsSection.founderImageUrl}
-                    alt={home.mindsSection.founderCaption || "Sayanth Suresh, Founder & Managing Director"}
-                    fill
-                    sizes="(max-width: 768px) 340px, 460px"
-                    className="object-cover object-top group-hover:scale-[1.03] transition-transform duration-700"
-                  />
+                <div className="relative w-full aspect-[3/4] rounded-2xl border-2 border-dashed border-white/55 bg-[#06283d]/25 backdrop-blur-xs flex flex-col items-center justify-center gap-3 text-white/80 shadow-inner">
+                  <div className="w-16 h-16 rounded-full bg-white/15 border border-white/30 flex items-center justify-center">
+                    <User className="w-8 h-8 text-white/85" />
+                  </div>
+                  <span className="text-xs font-sans font-bold uppercase tracking-[0.18em] text-white/80">
+                    Founder Photo
+                  </span>
                 </div>
                 <p className="mt-2 px-4 py-2 bg-[#06283d]/90 text-white text-xs sm:text-sm font-sans font-bold tracking-wide text-center shadow-md">
                   {home.mindsSection.founderCaption || "Sayanth Suresh, Founder & Managing Director"}
