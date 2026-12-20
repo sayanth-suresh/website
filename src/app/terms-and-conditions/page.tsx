@@ -18,8 +18,9 @@ import { buildPageMetadata } from "@/lib/seo";
 export const metadata: Metadata = buildPageMetadata({
   title: "Terms and Conditions",
   description:
-    "Terms and Conditions governing access to and use of EVION charging stations, mobile digital services, and website operated by EVION Mobility Network Ltd.",
+    "Terms and Conditions governing access to and use of EVION Charging (evioncharging) EV charging stations in Kerala and India, mobile app services, and website.",
   path: "/terms-and-conditions",
+  keywords: ["EVION Terms and Conditions", "EVION Charging Private Limited", "evioncharging terms"],
 });
 
 export default function TermsAndConditionsPage() {

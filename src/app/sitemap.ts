@@ -23,6 +23,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 1.0,
       images: [
         toAbsolute(content.home.heroImageUrl),
+        toAbsolute("/images/hero-station-charger-family-mobile.jpg"),
         toAbsolute(content.home.mindsSection.founderImageUrl),
         toAbsolute(content.home.whyEvion.imageUrl),
       ],

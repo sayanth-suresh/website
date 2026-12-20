@@ -10,8 +10,9 @@ import { buildPageMetadata } from "@/lib/seo";
 export const metadata: Metadata = buildPageMetadata({
   title: "Privacy Policy",
   description:
-    "How EVION Mobility Network Ltd collects, handles, processes, and protects information across charging stations, website, and mobile platform.",
+    "How EVION Charging Private Limited (evioncharging) collects, handles, processes, and protects information across EV charging stations in Kerala and India, website, and mobile platform.",
   path: "/privacy-policy",
+  keywords: ["EVION Privacy Policy", "EVION Charging Private Limited", "evioncharging privacy"],
 });
 
 export default function PrivacyPolicyPage() {

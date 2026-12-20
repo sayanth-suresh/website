@@ -11,8 +11,9 @@ import { buildPageMetadata } from "@/lib/seo";
 export const metadata: Metadata = buildPageMetadata({
   title: "Cookies Policy",
   description:
-    "How EVION Mobility Network Ltd uses essential cookies, map embed preferences, and browser storage across our website and digital charging services.",
+    "How EVION Charging Private Limited (evioncharging) uses essential cookies, map preferences, and browser storage across our EV charging website in Kerala and India.",
   path: "/cookies-policy",
+  keywords: ["EVION Cookies Policy", "EVION Charging Private Limited", "evioncharging cookies"],
 });
 
 export default function CookiesPolicyPage() {

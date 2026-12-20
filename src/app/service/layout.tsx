@@ -1,22 +1,24 @@
 import type { Metadata } from "next";
 import React from "react";
 import { getSiteContent } from "@/lib/contentStore";
-import { buildPageMetadata, getSiteUrl } from "@/lib/seo";
+import { buildBreadcrumbJsonLd, buildPageMetadata, getSiteUrl } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
   const content = await getSiteContent();
   return buildPageMetadata({
-    title: "What We Do — Turnkey EV Charging Services & Hardware",
+    title: "EV Charging Services in Kerala & India — 30-120 kW & Ultra Fast",
     description:
-      "Turnkey EV charging station setup, Standard EVION Station (30-120 kW DC dual-gun CCS2 Fast Charging, 500 sq.ft. bay) & 180–360 kW Ultra Fast Charging hardware, 24x7 monitoring, fleet charging, and four EVION station formats.",
+      "Turnkey EV charging station setup in Kerala and India: 30-120 kW DC Dual-Gun CCS2 Fast Charging, 180-360 kW Ultra Fast Charging hardware, 24x7 monitoring, fleet charging, and four EVION station formats.",
     path: "/service",
     keywords: [
+      "evioncharging services",
       "turnkey EV charging station India",
+      "EV charging setup Kerala",
       "30-120 kW DC Dual Gun CCS2 Fast Charging",
-      "Ultra Fast Charging 180-360 kW",
+      "Ultra Fast Charging 180-360 kW India",
       "EVION Hub Express Host Fleet Depot",
       "EV charging network operations Kerala",
-      "CCS2 UPI GPay EV charger",
+      "CCS2 UPI GPay EV charger India",
     ],
     image: content.service.heroBackdropImageUrl,
   });
@@ -33,13 +35,18 @@ export default async function ServiceLayout({
   const serviceJsonLd = {
     "@context": "https://schema.org",
     "@type": "Service",
-    name: "Turnkey EV Charging Station Setup & Operations",
+    name: "Turnkey EV Charging Station Setup & Operations in Kerala & India",
+    serviceType: "Electric Vehicle DC Fast Charging Infrastructure",
     provider: {
       "@type": "Organization",
       name: "EVION Charging Private Limited",
+      alternateName: "evioncharging",
       url: siteUrl,
     },
-    areaServed: "India",
+    areaServed: [
+      { "@type": "State", name: "Kerala" },
+      { "@type": "Country", name: "India" },
+    ],
     description: content.service.heroDescription,
     hasOfferCatalog: {
       "@type": "OfferCatalog",
@@ -55,11 +62,20 @@ export default async function ServiceLayout({
     },
   };
 
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+    { name: "Home", path: "/" },
+    { name: "What We Do", path: "/service" },
+  ]);
+
   return (
     <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
       {children}
     </>

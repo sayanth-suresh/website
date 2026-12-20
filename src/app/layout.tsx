@@ -29,16 +29,24 @@ export async function generateMetadata(): Promise<Metadata> {
     },
     description: content.brand.siteDescription,
     keywords: [
-      "EV charging Kerala",
-      "electric car charging franchise",
+      "evioncharging",
+      "evioncharging.com",
+      "EVION Charging",
       "EVION Charging Private Limited",
-      "EVION charging station",
-      "EV franchise Kerala",
-      "DC fast charger franchise India",
-      "360 kW ultra fast EV charger",
-      "highway EV charging station NH-66 NH-544",
-      "SBI EV Mitra franchise loan",
-      "Kannur Kochi Kozhikode Thiruvananthapuram EV charging",
+      "EV charging Kerala",
+      "EV charging stations in Kerala",
+      "EV charging India",
+      "EV charging stations in India",
+      "EV charging franchise Kerala",
+      "EV charging franchise India",
+      "electric vehicle charging station business India",
+      "DC fast charging station Kerala",
+      "30-120 kW DC dual gun CCS2 charger",
+      "180-360 kW ultra fast EV charger",
+      "FICO FICO-JV COCO EV charging model",
+      "highway EV charging station NH-66 NH-544 Kerala",
+      "SBI EV Mitra franchise loan India",
+      "Kasaragod Kannur Kozhikode Malappuram Thrissur Kochi Thiruvananthapuram EV charging",
     ],
     authors: [{ name: "EVION Charging Private Limited", url: baseUrl }],
     creator: "EVION Charging Private Limited",
@@ -71,7 +79,7 @@ export async function generateMetadata(): Promise<Metadata> {
           url: heroImg,
           width: 1200,
           height: 630,
-          alt: "EVION Fast EV Charging Network & Franchise",
+          alt: "EVION Charging — Fast EV Charging Network & Franchise in Kerala and India",
         },
       ],
     },
@@ -92,7 +100,7 @@ export default async function RootLayout({
   const initialContent = await getSiteContent();
 
   return (
-    <html lang="en" className="antialiased" suppressHydrationWarning>
+    <html lang="en-IN" className="antialiased" suppressHydrationWarning>
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />

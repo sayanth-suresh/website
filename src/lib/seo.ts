@@ -20,15 +20,28 @@ export function buildPageMetadata({
   keywords = [],
   image = "/images/hero-station-charger-family-v5.jpg",
 }: PageSeoOptions): Metadata {
+  const siteUrl = getSiteUrl();
   const canonicalUrl = path === "/" ? "/" : path;
-  const fullImageUrl = image.startsWith("http") ? image : `${getSiteUrl()}${image}`;
+  const fullCanonicalUrl = path === "/" ? siteUrl : `${siteUrl}${canonicalUrl}`;
+  const fullImageUrl = image.startsWith("http") ? image : `${siteUrl}${image}`;
+  const baseKeywords = [
+    "evioncharging",
+    "EVION Charging",
+    "EV charging Kerala",
+    "EV charging India",
+  ];
+  const mergedKeywords = Array.from(new Set([...keywords, ...baseKeywords]));
 
   return {
     title,
     description,
-    keywords,
+    keywords: mergedKeywords,
     alternates: {
       canonical: canonicalUrl,
+      languages: {
+        "en-IN": fullCanonicalUrl,
+        "x-default": fullCanonicalUrl,
+      },
     },
     robots: {
       index: true,
@@ -47,7 +60,7 @@ export function buildPageMetadata({
       siteName: "EVION Charging Private Limited",
       title,
       description,
-      url: `${getSiteUrl()}${canonicalUrl}`,
+      url: fullCanonicalUrl,
       images: [
         {
           url: fullImageUrl,
@@ -66,6 +79,22 @@ export function buildPageMetadata({
   };
 }
 
+export function buildBreadcrumbJsonLd(
+  items: Array<{ name: string; path: string }>
+) {
+  const siteUrl = getSiteUrl();
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((item, idx) => ({
+      "@type": "ListItem",
+      position: idx + 1,
+      name: item.name,
+      item: item.path === "/" ? siteUrl : `${siteUrl}${item.path}`,
+    })),
+  };
+}
+
 export function buildOrganizationJsonLd(content: SiteContent) {
   const siteUrl = getSiteUrl();
   const socialSameAs = content.contact.socials
@@ -80,6 +109,14 @@ export function buildOrganizationJsonLd(content: SiteContent) {
         "@id": `${siteUrl}/#organization`,
         name: "EVION Charging Private Limited",
         legalName: "EVION Charging Private Limited",
+        alternateName: [
+          "EVION",
+          "evioncharging",
+          "EVION Charging",
+          "EVION Charging India",
+          "EVION Charging Kerala",
+        ],
+        description: content.brand.siteDescription,
         url: siteUrl,
         logo: {
           "@type": "ImageObject",
@@ -92,6 +129,28 @@ export function buildOrganizationJsonLd(content: SiteContent) {
         },
         email: content.contact.emailDisplay,
         telephone: content.contact.phoneDisplay,
+        areaServed: [
+          {
+            "@type": "State",
+            name: "Kerala",
+            containedInPlace: {
+              "@type": "Country",
+              name: "India",
+            },
+          },
+          {
+            "@type": "Country",
+            name: "India",
+          },
+        ],
+        knowsAbout: [
+          "EV charging stations in Kerala",
+          "EV charging network in India",
+          "DC fast charging stations",
+          "CCS2 dual-gun EV chargers",
+          "Turnkey EV charging station franchise",
+          "NH-66 and NH-544 highway EV charging",
+        ],
         address: {
           "@type": "PostalAddress",
           streetAddress: "5/324, T C Road, Near Reliance Petrol Bunk, Koothuparamba",
@@ -106,7 +165,7 @@ export function buildOrganizationJsonLd(content: SiteContent) {
             "@type": "ContactPoint",
             telephone: content.contact.phoneDisplay,
             contactType: "customer support",
-            areaServed: "IN",
+            areaServed: ["IN-KL", "IN"],
             availableLanguage: ["English", "Malayalam", "Hindi"],
             hoursAvailable: {
               "@type": "OpeningHoursSpecification",
@@ -130,6 +189,7 @@ export function buildOrganizationJsonLd(content: SiteContent) {
         "@id": `${siteUrl}/#website`,
         url: siteUrl,
         name: "EVION Charging Private Limited",
+        alternateName: ["evioncharging", "EVION Charging India", "EVION Charging Kerala"],
         description: content.brand.siteDescription,
         publisher: {
           "@id": `${siteUrl}/#organization`,
