@@ -756,7 +756,7 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
       modes: [
         {
           id: "app",
-          tabLabel: "01 Mobile App",
+          tabLabel: "Mobile App",
           numeral: "01",
           title: "MOBILE APP",
           description: "Select The Charger Connect Your Vehicle. Click Start Charging.",
@@ -767,7 +767,7 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
         },
         {
           id: "auto",
-          tabLabel: "02 Auto Charge",
+          tabLabel: "Auto Charge",
           numeral: "02",
           title: "JUST - PLUG & CHARGE",
           description: "Avoid The Hassle Just Start Charging!",
@@ -777,7 +777,7 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
         },
         {
           id: "rfid",
-          tabLabel: "03 RFID Card",
+          tabLabel: "RFID Card",
           numeral: "03",
           title: "RFID CARD",
           description: "Connect Your Vehicle. Tap Your RFID Card To Start.",
@@ -788,7 +788,7 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
         },
         {
           id: "upi",
-          tabLabel: "04 UPI QR",
+          tabLabel: "UPI QR",
           numeral: "04",
           title: "UPI QR",
           description: "Scan The Charger QR. Pay Instantly Using Any UPI App.",

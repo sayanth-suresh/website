@@ -1165,7 +1165,7 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
                         clipPath: "polygon(0 0, 90% 0, 100% 50%, 90% 100%, 0 100%, 6% 50%)",
                       }}
                     >
-                      <span>{mode.tabLabel}</span>
+                      <span>{mode.tabLabel.replace(/^\d+\s+/, "")}</span>
                       {mode.comingSoon && (
                         <span className="px-1.5 py-0.5 rounded bg-white/20 text-[9px] font-sans font-bold uppercase tracking-wider">
                           Soon
