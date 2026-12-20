@@ -1278,7 +1278,7 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
                       <span className="block text-right text-[10px] font-display font-black italic tracking-widest text-[#06283d] mb-1 pr-1">
                         EVION
                       </span>
-                      <div className="relative -skew-x-12 px-6 py-3 bg-[#525252] border-2 border-white shadow-[0_14px_30px_rgba(6,40,61,0.38)] overflow-hidden">
+                      <div className="relative -skew-x-12 px-6 py-3 bg-black border-2 border-white shadow-[0_14px_30px_rgba(6,40,61,0.38)] overflow-hidden">
                         <div className="absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/25 to-transparent animate-autocharge-sheen pointer-events-none" />
                         <span className="relative z-10 font-display font-black italic text-2xl sm:text-3xl tracking-wide text-[#7ee3ce] uppercase flex items-center gap-2 whitespace-nowrap">
                           <Zap className="w-5 h-5 text-[#7ee3ce] fill-[#7ee3ce] shrink-0" />
