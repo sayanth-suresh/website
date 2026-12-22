@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useSyncExternalStore } from "react";
 import { useRouter } from "next/navigation";
 import { DEFAULT_SITE_CONTENT, SiteContent } from "@/lib/siteContentSchema";
 import type { SubmissionRecord } from "@/lib/contentStore";
@@ -33,6 +33,21 @@ export default function AdminPortalClient({
   );
   const [assets, setAssets] = useState<string[]>(initialAssets || []);
   const [loadingWorkspace, setLoadingWorkspace] = useState(false);
+  const mounted = useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false
+  );
+
+  if (!mounted) {
+    return (
+      <div className="min-h-screen bg-[#f1f6fa] flex items-center justify-center">
+        <div className="text-xs font-sans font-bold uppercase tracking-widest text-[#06283d]/60">
+          Loading EVION Admin...
+        </div>
+      </div>
+    );
+  }
 
   const handleLoginSuccess = async (loggedUser: string) => {
     setUsername(loggedUser);

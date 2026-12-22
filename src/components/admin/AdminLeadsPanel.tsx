@@ -10,6 +10,8 @@ import {
   Search,
   Trash2,
   Users,
+  X,
+  ZoomIn,
 } from "lucide-react";
 import type { SubmissionRecord, SubmissionStatus, SubmissionType } from "@/lib/contentStore";
 import { SiteContent } from "@/lib/siteContentSchema";
@@ -48,6 +50,16 @@ export default function AdminLeadsPanel({
   const [statusFilter, setStatusFilter] = useState<"all" | SubmissionStatus>("all");
   const [query, setQuery] = useState("");
   const [noteDrafts, setNoteDrafts] = useState<Record<string, string>>({});
+  const [previewPhoto, setPreviewPhoto] = useState<{
+    name: string;
+    src: string;
+    sizeBytes?: number;
+  } | null>(null);
+  const [confirmDeleteLead, setConfirmDeleteLead] = useState<{
+    id: string;
+    name: string;
+  } | null>(null);
+  const [deleting, setDeleting] = useState(false);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -253,7 +265,15 @@ export default function AdminLeadsPanel({
                         {sub.status}
                       </span>
                       <span className="text-[11px] text-neutral-400">
-                        {new Date(sub.createdAt).toLocaleString()}
+                        {new Date(sub.createdAt).toLocaleString("en-IN", {
+                          timeZone: "Asia/Kolkata",
+                          day: "2-digit",
+                          month: "short",
+                          year: "numeric",
+                          hour: "2-digit",
+                          minute: "2-digit",
+                          hour12: true,
+                        })}
                       </span>
                     </div>
                     <h4 className="font-display font-black text-xl text-[#06283d]">
@@ -279,7 +299,12 @@ export default function AdminLeadsPanel({
                     </select>
                     <button
                       type="button"
-                      onClick={() => void onDelete(sub.id)}
+                      onClick={() =>
+                        setConfirmDeleteLead({
+                          id: sub.id,
+                          name: sub.name || "this lead",
+                        })
+                      }
                       aria-label="Delete submission"
                       className="p-2 rounded-lg text-neutral-400 hover:text-red-600 hover:bg-red-50 transition-colors cursor-pointer"
                     >
@@ -323,11 +348,27 @@ export default function AdminLeadsPanel({
                         className="rounded-lg border border-neutral-200 bg-[#f8fbfd] p-1.5 text-[10px] space-y-1"
                       >
                         {p.thumbnail ? (
-                          <img
-                            src={p.thumbnail}
-                            alt={p.name || `Photo ${i + 1}`}
-                            className="w-full h-16 object-cover rounded"
-                          />
+                          <button
+                            type="button"
+                            onClick={() =>
+                              setPreviewPhoto({
+                                name: p.name || `Photo ${i + 1}`,
+                                src: p.thumbnail!,
+                                sizeBytes: p.sizeBytes,
+                              })
+                            }
+                            className="relative group w-full h-16 block rounded overflow-hidden cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#00b4d8]"
+                            title="Click to view full photo"
+                          >
+                            <img
+                              src={p.thumbnail}
+                              alt={p.name || `Photo ${i + 1}`}
+                              className="w-full h-full object-cover group-hover:scale-105 transition-transform"
+                            />
+                            <span className="absolute inset-0 bg-black/0 group-hover:bg-black/35 flex items-center justify-center transition-colors">
+                              <ZoomIn className="w-4 h-4 text-white opacity-0 group-hover:opacity-100 transition-opacity" />
+                            </span>
+                          </button>
                         ) : (
                           <div className="w-full h-16 bg-neutral-200 rounded flex items-center justify-center text-neutral-400">
                             No preview
@@ -416,6 +457,116 @@ export default function AdminLeadsPanel({
               </div>
             );
           })}
+        </div>
+      )}
+
+      {/* Land Photo Lightbox Modal */}
+      {previewPhoto && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={previewPhoto.name}
+          className="fixed inset-0 z-[90] bg-black/75 backdrop-blur-xs flex items-center justify-center p-4"
+          onClick={() => setPreviewPhoto(null)}
+        >
+          <div
+            className="bg-white rounded-2xl max-w-2xl w-full overflow-hidden shadow-2xl border border-neutral-200"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="px-4 py-3 bg-[#06283d] text-white flex items-center justify-between gap-3">
+              <div className="min-w-0">
+                <div className="text-sm font-bold truncate">{previewPhoto.name}</div>
+                {previewPhoto.sizeBytes && (
+                  <div className="text-[11px] text-[#7ee3ce]">
+                    {(previewPhoto.sizeBytes / (1024 * 1024)).toFixed(2)} MB
+                  </div>
+                )}
+              </div>
+              <div className="flex items-center gap-2 shrink-0">
+                <a
+                  href={previewPhoto.src}
+                  download={previewPhoto.name}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#00b4d8] hover:bg-[#7ee3ce] hover:text-[#06283d] text-white text-xs font-bold transition-colors"
+                >
+                  <Download className="w-3.5 h-3.5" />
+                  <span>Download</span>
+                </a>
+                <button
+                  type="button"
+                  onClick={() => setPreviewPhoto(null)}
+                  aria-label="Close photo preview"
+                  className="p-1.5 rounded-lg text-white/80 hover:text-white hover:bg-white/10 cursor-pointer"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+            </div>
+            <div className="p-4 bg-neutral-100 flex items-center justify-center max-h-[75vh] overflow-auto">
+              <img
+                src={previewPhoto.src}
+                alt={previewPhoto.name}
+                className="max-w-full max-h-[68vh] object-contain rounded-lg shadow-sm"
+              />
+            </div>
+          </div>
+        </div>
+      )}
+      {/* Delete Lead Confirmation Modal */}
+      {confirmDeleteLead && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Confirm delete lead"
+          className="fixed inset-0 z-[95] bg-black/60 backdrop-blur-xs flex items-center justify-center p-4"
+          onClick={() => !deleting && setConfirmDeleteLead(null)}
+        >
+          <div
+            className="bg-white rounded-2xl max-w-sm w-full overflow-hidden shadow-2xl border border-neutral-200 p-5 space-y-4"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-start gap-3">
+              <div className="w-10 h-10 rounded-full bg-red-100 text-red-600 flex items-center justify-center shrink-0">
+                <Trash2 className="w-5 h-5" />
+              </div>
+              <div className="space-y-1">
+                <h3 className="font-display font-black text-lg uppercase tracking-tight text-[#06283d]">
+                  Delete Lead?
+                </h3>
+                <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed">
+                  Are you sure you want to permanently delete{" "}
+                  <strong className="text-neutral-800">{confirmDeleteLead.name}</strong>? This action
+                  cannot be undone.
+                </p>
+              </div>
+            </div>
+
+            <div className="flex items-center justify-end gap-2 pt-2 border-t border-neutral-100">
+              <button
+                type="button"
+                disabled={deleting}
+                onClick={() => setConfirmDeleteLead(null)}
+                className="px-4 py-2 rounded-xl border border-neutral-300 bg-white hover:bg-neutral-50 text-xs font-bold text-neutral-700 cursor-pointer disabled:opacity-60"
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                disabled={deleting}
+                onClick={async () => {
+                  setDeleting(true);
+                  try {
+                    await onDelete(confirmDeleteLead.id);
+                    setConfirmDeleteLead(null);
+                  } finally {
+                    setDeleting(false);
+                  }
+                }}
+                className="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-bold cursor-pointer disabled:opacity-60"
+              >
+                {deleting ? "Deleting..." : "Delete Lead"}
+              </button>
+            </div>
+          </div>
         </div>
       )}
     </div>

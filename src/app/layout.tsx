@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import Script from "next/script";
 import "./globals.css";
 import SmoothScroll from "@/components/SmoothScroll";
 import { SiteContentProvider } from "@/components/SiteContentProvider";
@@ -113,7 +114,14 @@ export default async function RootLayout({
           rel="stylesheet"
           href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&family=Montserrat:ital,wght@0,700;0,800;0,900;1,700;1,800;1,900&family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;0,900;1,700;1,800;1,900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap"
         />
-        <script
+      </head>
+      <body
+        className="min-h-screen bg-white text-neutral-700 flex flex-col font-sans selection:bg-[#00b4d8] selection:text-white relative"
+        suppressHydrationWarning
+      >
+        <Script
+          id="strip-fdprocessedid"
+          strategy="beforeInteractive"
           dangerouslySetInnerHTML={{
             __html: `
               (function() {
@@ -132,11 +140,6 @@ export default async function RootLayout({
             `,
           }}
         />
-      </head>
-      <body
-        className="min-h-screen bg-white text-neutral-700 flex flex-col font-sans selection:bg-[#00b4d8] selection:text-white relative"
-        suppressHydrationWarning
-      >
         {/* Global Tactile Paper Texture Layers across Entire Website */}
         <div
           className="fixed inset-0 pointer-events-none z-[99999] opacity-[0.24] bg-repeat"

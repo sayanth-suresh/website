@@ -55,6 +55,8 @@ export default function ContactPage() {
   const [topic, setTopic] = useState("Franchise & Investment");
   const [message, setMessage] = useState("");
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [pendingNotice, setPendingNotice] = useState<string | null>(null);
 
   useEffect(() => {
@@ -68,22 +70,32 @@ export default function ContactPage() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (submitting) return;
+    setErrorMsg(null);
+    setSubmitting(true);
     try {
-      await fetch("/api/submissions", {
+      const res = await fetch("/api/submissions", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           type: "contact",
-          name,
-          phone,
-          summary: `${topic}: ${message.slice(0, 90)}`,
-          details: { topic, message },
+          name: name.trim(),
+          phone: phone.trim(),
+          summary: `${topic}: ${message.trim().slice(0, 90)}`,
+          details: { topic, message: message.trim() },
         }),
       });
+      if (!res.ok) {
+        const data = (await res.json().catch(() => ({}))) as { error?: string };
+        setErrorMsg(data.error || "Could not send your message. Please try again.");
+        return;
+      }
+      setSubmitted(true);
     } catch {
-      // Keep UI confirmation resilient
+      setErrorMsg("Network error. Please check your connection and try again.");
+    } finally {
+      setSubmitting(false);
     }
-    setSubmitted(true);
   };
 
   return (
@@ -468,13 +480,21 @@ export default function ContactPage() {
                         className="w-full px-3 py-2 bg-[#f8fbfd] border border-neutral-300 text-xs sm:text-sm text-neutral-800 focus:bg-white focus:outline-none focus:border-[#00b4d8]"
                       />
 
+                      {errorMsg && (
+                        <p className="text-xs font-semibold text-red-600 bg-red-50 border border-red-200 px-3 py-2">
+                          {errorMsg}
+                        </p>
+                      )}
+
                       <PaperCutBox
                         as="button"
                         fillColor="#00b4d8"
-                        className="w-full py-2.5 text-white font-display font-black text-xs sm:text-sm uppercase tracking-wider cursor-pointer hover:brightness-105"
+                        className={`w-full py-2.5 text-white font-display font-black text-xs sm:text-sm uppercase tracking-wider hover:brightness-105 ${
+                          submitting ? "opacity-70 cursor-not-allowed" : "cursor-pointer"
+                        }`}
                       >
                         <span className="inline-flex items-center gap-2">
-                          <span>SEND MESSAGE</span>
+                          <span>{submitting ? "SENDING..." : "SEND MESSAGE"}</span>
                           <Send className="w-3.5 h-3.5" />
                         </span>
                       </PaperCutBox>

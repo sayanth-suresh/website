@@ -3,7 +3,7 @@ import { SubmissionType, addSubmission } from "@/lib/contentStore";
 import { savePrivateResume } from "@/lib/resumeStorage";
 
 const ALLOWED_TYPES: SubmissionType[] = ["partner", "land", "contact", "host_modal", "career"];
-const MAX_PAYLOAD_BYTES = 450 * 1024;
+const MAX_PAYLOAD_BYTES = 1536 * 1024;
 const MAX_MULTIPART_BYTES = 6 * 1024 * 1024;
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const DATA_IMAGE_RE = /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/;
@@ -78,7 +78,7 @@ function sanitizeDetails(raw: unknown): Record<string, unknown> {
         const photoObj = item as Record<string, unknown>;
         const thumb =
           typeof photoObj.thumbnail === "string" &&
-          photoObj.thumbnail.length <= 120_000 &&
+          photoObj.thumbnail.length <= 400_000 &&
           DATA_IMAGE_RE.test(photoObj.thumbnail)
             ? photoObj.thumbnail
             : undefined;

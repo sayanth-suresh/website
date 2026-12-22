@@ -109,7 +109,7 @@ export default function LandEnquiryModal({ isOpen, onClose }: LandEnquiryModalPr
     new Promise((resolve) => {
       const img = new window.Image();
       img.onload = () => {
-        const maxDim = 320;
+        const maxDim = 720;
         const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
         const w = Math.max(1, Math.round(img.width * scale));
         const h = Math.max(1, Math.round(img.height * scale));
@@ -118,8 +118,17 @@ export default function LandEnquiryModal({ isOpen, onClose }: LandEnquiryModalPr
         canvas.height = h;
         const ctx = canvas.getContext("2d");
         if (!ctx) return resolve(undefined);
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, w, h);
         ctx.drawImage(img, 0, 0, w, h);
-        resolve(canvas.toDataURL("image/jpeg", 0.72));
+        let dataUrl = canvas.toDataURL("image/jpeg", 0.78);
+        if (dataUrl.length > 380_000) {
+          dataUrl = canvas.toDataURL("image/jpeg", 0.6);
+        }
+        if (dataUrl.length > 380_000) {
+          dataUrl = canvas.toDataURL("image/jpeg", 0.45);
+        }
+        resolve(dataUrl);
       };
       img.onerror = () => resolve(undefined);
       img.src = fileUrl;
