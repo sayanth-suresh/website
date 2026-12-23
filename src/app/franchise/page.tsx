@@ -1033,9 +1033,6 @@ export default function FranchisePage() {
 
                       <div className="pt-3 border-t border-dashed border-neutral-200 flex items-center justify-between text-[10px] font-sans font-bold uppercase tracking-widest text-neutral-400">
                         <span>Stage {idx + 1} / {PARTNER_STEPS.length}</span>
-                        {idx === PARTNER_STEPS.length - 1 && (
-                          <span className="text-[#0086a8]">Live Hub</span>
-                        )}
                       </div>
                     </div>
                   </TornPaperCard>

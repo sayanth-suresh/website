@@ -1427,7 +1427,7 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
     emailHref: "mailto:Info@evioncharging.com",
     officeCompany: "EVION Charging Private Limited",
     officeAddress:
-      "5/324, T C Road, Near Reliance Petrol Bunk, Koothuparamba, Kannur, Kerala 670643",
+      "Building No./Flat No.: 5/324, Road/Street: T C ROAD, Nearby Landmark: NEAR RELIANCE PETROL BUNK, Locality/Sub Locality: KOOTHUPARAMBA, City/Town/Village: Koothuparamba, District: Kannur, State: Kerala, PIN Code: 670643",
     officeNote: "",
     supportTitle: "24x7 Customer Support",
     supportDetail: "Active Around the Clock (Charger Support)",
