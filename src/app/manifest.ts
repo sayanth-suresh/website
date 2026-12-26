@@ -12,7 +12,7 @@ export default function manifest(): MetadataRoute.Manifest {
     theme_color: "#00b4d8",
     icons: [
       {
-        src: "/images/evion-logo.png",
+        src: "/images/evion-tab-icon.png",
         sizes: "512x512",
         type: "image/png",
       },
