@@ -200,11 +200,7 @@ export default function FloatingHeader({
 
   return (
     <>
-      <header
-        className={`fixed top-0 inset-x-0 z-50 bg-transparent pointer-events-none transition-transform duration-300 ease-in-out ${
-          hidden && !chatOpen ? "-translate-y-full" : "translate-y-0"
-        }`}
-      >
+      <header className="fixed top-0 inset-x-0 z-50 bg-transparent pointer-events-none">
         <div className="max-w-[1400px] mx-auto px-4 sm:px-8 h-20 flex items-center justify-between gap-4 relative">
           {/* Left: EVION Brand Logo */}
           <Link href="/" className="flex items-center group relative z-10 pointer-events-auto">

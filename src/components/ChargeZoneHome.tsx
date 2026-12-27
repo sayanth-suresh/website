@@ -1001,15 +1001,16 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
                 </div>
               </div>
 
-              {/* Right Column: Empty Founder Portrait Frame Ready for Photo */}
+              {/* Right Column: Founder Portrait */}
               <div className="relative w-full max-w-[300px] sm:max-w-[340px] md:max-w-[380px] lg:max-w-[420px] xl:max-w-[460px] shrink-0 self-center lg:self-end pb-12 sm:pb-14 lg:pb-20 flex flex-col items-center reveal-zoom fade-delay-2 group">
-                <div className="relative w-full aspect-[3/4] rounded-2xl border-2 border-dashed border-white/55 bg-[#06283d]/25 backdrop-blur-xs flex flex-col items-center justify-center gap-3 text-white/80 shadow-inner">
-                  <div className="w-16 h-16 rounded-full bg-white/15 border border-white/30 flex items-center justify-center">
-                    <User className="w-8 h-8 text-white/85" />
-                  </div>
-                  <span className="text-xs font-sans font-bold uppercase tracking-[0.18em] text-white/80">
-                    Founder Photo
-                  </span>
+                <div className="relative w-full aspect-[3/4] rounded-2xl overflow-hidden shadow-xl border-2 border-white/60">
+                  <Image
+                    src="/images/evion-founder-portrait-v3.jpg"
+                    alt={home.mindsSection.founderCaption || "Sayanth Suresh, Founder & Managing Director"}
+                    fill
+                    sizes="(max-width: 768px) 340px, 460px"
+                    className="object-cover object-top group-hover:scale-[1.03] transition-transform duration-700"
+                  />
                 </div>
                 <p className="mt-2 px-4 py-2 bg-[#06283d]/90 text-white text-xs sm:text-sm font-sans font-bold tracking-wide text-center shadow-md">
                   {home.mindsSection.founderCaption || "Sayanth Suresh, Founder & Managing Director"}

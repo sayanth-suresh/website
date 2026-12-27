@@ -505,14 +505,14 @@ export default function AboutPage() {
                     className="w-full aspect-[3/4]"
                     matColorClass="bg-[#f1f6fa]"
                   >
-                    <div className="w-full h-full bg-[#e6eff5] border-2 border-dashed border-[#00b4d8]/45 flex flex-col items-center justify-center gap-3 text-[#06283d]/60">
-                      <div className="w-16 h-16 rounded-full bg-white/80 border border-[#00b4d8]/35 flex items-center justify-center shadow-xs">
-                        <User className="w-7 h-7 text-[#00b4d8]" />
-                      </div>
-                      <span className="text-xs font-sans font-bold uppercase tracking-[0.18em]">
-                        Founder Photo
-                      </span>
-                    </div>
+                    <Image
+                      src="/images/evion-founder-portrait-v3.jpg"
+                      alt={`${about.founder.name} — ${about.founder.role}, EVION Charging`}
+                      fill
+                      sizes="(max-width: 768px) 340px, 380px"
+                      className="object-cover object-top"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-transparent pointer-events-none" />
                   </TornSilhouetteCutout>
 
                   {/* Slanted Paper Strip Nameplate Cutting Across Base */}

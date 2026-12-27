@@ -11,7 +11,12 @@ interface StoreBadgesProps {
 }
 
 const DEFAULT_STORES: AppStoreLinkConfig[] = [
-  { store: "Google Play", subtitle: "COMING SOON ON", href: "", status: "Coming soon" },
+  {
+    store: "Google Play",
+    subtitle: "GET IT ON",
+    href: "https://play.google.com/store/apps/details?id=com.namp.evion",
+    status: "Live",
+  },
   { store: "App Store", subtitle: "COMING SOON ON", href: "", status: "Coming soon" },
 ];
 
@@ -69,7 +74,11 @@ export default function StoreBadges({
       >
         {stores.map((item) => {
           const isApple = item.store.toLowerCase().includes("app");
-          const isLiveLink = Boolean(item.href && item.href.startsWith("http"));
+          const resolvedHref =
+            !isApple && (!item.href || !item.href.startsWith("http"))
+              ? "https://play.google.com/store/apps/details?id=com.namp.evion"
+              : item.href;
+          const isLiveLink = Boolean(resolvedHref && resolvedHref.startsWith("http"));
           const eyebrow = isLiveLink
             ? isApple
               ? "DOWNLOAD ON THE"
@@ -96,7 +105,7 @@ export default function StoreBadges({
             return (
               <a
                 key={item.store}
-                href={item.href}
+                href={resolvedHref}
                 target="_blank"
                 rel="noopener noreferrer"
                 className={`${badgeClasses} hover:border-[#7ee3ce] cursor-pointer`}

@@ -1444,9 +1444,9 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
     appStores: [
       {
         store: "Google Play",
-        subtitle: "Android App",
-        href: "#play-store",
-        status: "Coming soon",
+        subtitle: "GET IT ON",
+        href: "https://play.google.com/store/apps/details?id=com.namp.evion",
+        status: "Live",
       },
       {
         store: "App Store",
