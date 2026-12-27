@@ -19,7 +19,7 @@ import TornPaperCard from "@/components/TornPaperCard";
 import TornPaperEdge from "@/components/TornPaperEdge";
 import PaperCutBox from "@/components/PaperCutBox";
 import FloatingHeader from "@/components/FloatingHeader";
-import SocialIcon, { SocialCode } from "@/components/SocialIcon";
+import SocialIcon, { SocialCode, withFacebookSocial } from "@/components/SocialIcon";
 import StoreBadges from "@/components/StoreBadges";
 import SiteFooter from "@/components/SiteFooter";
 import { useSiteContent } from "@/components/SiteContentProvider";
@@ -297,7 +297,7 @@ export default function ContactPage() {
                     </span>
                   </div>
                   <div className="flex flex-wrap items-center gap-2.5">
-                    {CONTACT_DETAILS.socials.map((s) =>
+                    {withFacebookSocial(CONTACT_DETAILS.socials).map((s) =>
                       s.href.startsWith("http") ? (
                         <a
                           key={s.code}

@@ -2,7 +2,20 @@
 
 import React, { useId } from "react";
 
-export type SocialCode = "IG" | "IN" | "X" | "YT";
+export type SocialCode = "IG" | "FB" | "IN" | "X" | "YT";
+
+export function withFacebookSocial<T extends { code: string }>(socials: T[]): T[] {
+  if (socials.some((s) => s.code === "FB")) return socials;
+  return [
+    ...socials,
+    {
+      code: "FB",
+      name: "Facebook",
+      href: "https://www.facebook.com/people/Evion-charging/61597765143467/",
+      status: "Evion Charging",
+    } as unknown as T,
+  ];
+}
 
 interface SocialIconProps {
   code: SocialCode;
@@ -16,6 +29,7 @@ interface SocialIconProps {
 export default function SocialIcon({ code, className = "w-5 h-5" }: SocialIconProps) {
   const uid = useId().replace(/[^a-zA-Z0-9]/g, "_");
   const igMaskId = `ig-mask-${uid}`;
+  const fbMaskId = `fb-mask-${uid}`;
   const inMaskId = `in-mask-${uid}`;
   const ytMaskId = `yt-mask-${uid}`;
 
@@ -38,6 +52,32 @@ export default function SocialIcon({ code, className = "w-5 h-5" }: SocialIconPr
           rx="5.5"
           fill="currentColor"
           mask={`url(#${igMaskId})`}
+        />
+      </svg>
+    );
+  }
+
+  if (code === "FB") {
+    return (
+      <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
+        <defs>
+          <mask id={fbMaskId}>
+            <rect width="24" height="24" fill="black" />
+            <rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="white" />
+            <path
+              fill="black"
+              d="M15.4 13.5l.45-2.9h-2.78V8.72c0-.79.39-1.57 1.64-1.57h1.27V4.68s-1.15-.2-2.25-.2c-2.3 0-3.8 1.39-3.8 3.91v2.21H7.38v2.9h2.55v8h3.14v-8h2.33Z"
+            />
+          </mask>
+        </defs>
+        <rect
+          x="2.5"
+          y="2.5"
+          width="19"
+          height="19"
+          rx="5.5"
+          fill="currentColor"
+          mask={`url(#${fbMaskId})`}
         />
       </svg>
     );

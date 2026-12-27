@@ -4,7 +4,7 @@ import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import dynamic from "next/dynamic";
 import { Mail, MapPin, Phone } from "lucide-react";
-import SocialIcon from "@/components/SocialIcon";
+import SocialIcon, { withFacebookSocial } from "@/components/SocialIcon";
 import { useSiteContent } from "@/components/SiteContentProvider";
 import { CookiePreferencesTrigger } from "@/components/CookieConsent";
 
@@ -175,8 +175,8 @@ export default function SiteFooter({ id }: SiteFooterProps) {
               <h3 className="font-display font-black text-lg uppercase tracking-tight text-neutral-700 border-b border-neutral-200 pb-1.5">
                 {footer.followTitle}
               </h3>
-              <div className="flex flex-wrap items-center gap-2">
-                {contact.socials.map((social) => {
+              <div className="flex flex-wrap items-center gap-2 lg:gap-2.5 lg:max-w-[136px] lg:justify-start">
+                {withFacebookSocial(contact.socials).map((social) => {
                   const isExternal = social.href.startsWith("http");
                   return isExternal ? (
                     <a

@@ -146,7 +146,7 @@ export interface DocumentItemConfig {
 }
 
 export interface SocialLinkConfig {
-  code: "IG" | "IN" | "X" | "YT";
+  code: "IG" | "FB" | "IN" | "X" | "YT";
   name: string;
   href: string;
   status: string;
@@ -1437,6 +1437,7 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
       "https://maps.google.com/?q=5%2F324+T+C+Road+Near+Reliance+Petrol+Bunk+Koothuparamba+Kannur+Kerala+670643",
     socials: [
       { code: "IG", name: "Instagram", href: "https://www.instagram.com/evioncharging?avpt=MXI3dnl2bzFmb3N4cQ==", status: "@evioncharging" },
+      { code: "FB", name: "Facebook", href: "https://www.facebook.com/people/Evion-charging/61597765143467/", status: "Evion Charging" },
       { code: "IN", name: "LinkedIn", href: "#linkedin", status: "Coming soon" },
       { code: "X", name: "X (Twitter)", href: "https://x.com/evioncharging?s=11", status: "@evioncharging" },
       { code: "YT", name: "YouTube", href: "#youtube", status: "Coming soon" },
