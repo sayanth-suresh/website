@@ -11,7 +11,7 @@ export function withFacebookSocial<T extends { code: string }>(socials: T[]): T[
     {
       code: "FB",
       name: "Facebook",
-      href: "https://www.facebook.com/people/Evion-charging/61597765143467/",
+      href: "https://www.facebook.com/profile.php?id=61597765143467",
       status: "Evion Charging",
     } as unknown as T,
   ];
