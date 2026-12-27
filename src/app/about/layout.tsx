@@ -8,12 +8,12 @@ export async function generateMetadata(): Promise<Metadata> {
   return buildPageMetadata({
     title: "About EVION Charging — EV Charging Network in Kerala & India",
     description:
-      "Learn about EVION Charging Private Limited (evioncharging), founder Sayanth Suresh, and our journey from 25 EV charging stations in Kerala to 500 partner-owned stations across India.",
+      "Learn about EVION Charging Private Limited (evioncharging), founder Sayanth Suresh K, and our journey from 25 EV charging stations in Kerala to 500 partner-owned stations across India.",
     path: "/about",
     keywords: [
       "evioncharging",
       "EVION Charging Private Limited",
-      "Sayanth Suresh EVION founder",
+      "Sayanth Suresh K EVION founder",
       "EV charging company Kerala",
       "EV charging network India",
       "EV infrastructure vision mission India",

@@ -1006,14 +1006,14 @@ export default function ChargeZoneHome({ onOpenFranchiseModal }: ChargeZoneHomeP
                 <div className="relative w-full aspect-[3/4] rounded-2xl overflow-hidden shadow-xl border-2 border-white/60">
                   <Image
                     src="/images/evion-founder-portrait-v3.jpg"
-                    alt={home.mindsSection.founderCaption || "Sayanth Suresh, Founder & Managing Director"}
+                    alt={home.mindsSection.founderCaption || "Sayanth Suresh K, Founder & Managing Director"}
                     fill
                     sizes="(max-width: 768px) 340px, 460px"
                     className="object-cover object-top group-hover:scale-[1.03] transition-transform duration-700"
                   />
                 </div>
                 <p className="mt-2 px-4 py-2 bg-[#06283d]/90 text-white text-xs sm:text-sm font-sans font-bold tracking-wide text-center shadow-md">
-                  {home.mindsSection.founderCaption || "Sayanth Suresh, Founder & Managing Director"}
+                  {home.mindsSection.founderCaption || "Sayanth Suresh K, Founder & Managing Director"}
                 </p>
               </div>
             </div>

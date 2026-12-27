@@ -730,12 +730,12 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
       titleLine3: "EVION",
       subtitle: "IN BUSINESS AT 18. NOW BUILDING FOR INDIA.",
       paragraph:
-        "Sayanth Suresh started his first business in 2021, in clothing retail. A mechanical engineer by training, he chose to build companies of his own. While running his stores, he saw what was coming next: electric vehicles, and the charging stations they would need. That is how EVION began in Kerala. The goal is 500 stations across India in five years.",
+        "Sayanth Suresh K started his first business in 2021, in clothing retail. A mechanical engineer by training, he chose to build companies of his own. While running his stores, he saw what was coming next: electric vehicles, and the charging stations they would need. That is how EVION began in Kerala. The goal is 500 stations across India in five years.",
       quote: "Building businesses today. Powering India's electric future tomorrow.",
       ctaLabel: "MEET OUR FOUNDER",
       bannerImageUrl: "/images/the-states-network-banner-evion.jpg",
       founderImageUrl: "/images/evion-founder-portrait-v2.jpg",
-      founderCaption: "Sayanth Suresh, Founder & Managing Director",
+      founderCaption: "Sayanth Suresh K, Founder & Managing Director",
     },
     callBanner: {
       heading: "EVERY DRIVER ANSWERS THE CALL",
@@ -973,7 +973,7 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
     heroImageUrl: "/images/evion-station-family-hub.jpg",
     heroBookmarkTag: "Charge Ahead, Together.",
     founder: {
-      name: "Sayanth Suresh",
+      name: "Sayanth Suresh K",
       role: "Founder & Managing Director",
       imageUrl: "/images/evion-founder-portrait-v2.jpg",
       photoNote: "",
@@ -983,9 +983,9 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
       storyHeadingMain: "Franchise discipline, built for",
       storyHeadingHighlight: "EV charging.",
       storyParagraph:
-        "EVION was founded by Sayanth Suresh, a mechanical engineer who chose entrepreneurship straight after his degree. He began in retail in 2021 and runs two FirstCry (Brainbees) franchise outlets. Operating those franchises showed him how a well-run partner model can scale, and where EV drivers were being let down. EVION brings that franchise discipline to EV charging.",
+        "EVION was founded by Sayanth Suresh K, a mechanical engineer who chose entrepreneurship straight after his degree. He began in retail in 2021 and runs two FirstCry (Brainbees) franchise outlets. Operating those franchises showed him how a well-run partner model can scale, and where EV drivers were being let down. EVION brings that franchise discipline to EV charging.",
       quote: "Building businesses today. Powering India's electric future tomorrow.",
-      quoteCite: "— Sayanth Suresh, Founder & Managing Director",
+      quoteCite: "— Sayanth Suresh K, Founder & Managing Director",
     },
     atAGlance: {
       eyebrow: "COMPANY FACTS STRIP",
@@ -1621,6 +1621,8 @@ export function deepMergeContent<T>(defaults: T, override: unknown): T {
               : sanitized;
         } else if (merged === "/images/evion-founder-portrait.jpg") {
           out[key] = "/images/evion-founder-portrait-v2.jpg";
+        } else if (typeof merged === "string") {
+          out[key] = merged.replace(/\bSayanth Suresh\b(?! K\b)/g, "Sayanth Suresh K");
         } else {
           out[key] = merged;
         }
