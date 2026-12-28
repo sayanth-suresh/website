@@ -995,7 +995,7 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
         { label: "Stations, Year 1 target", target: 25, suffix: "", variant: 1 },
         { label: "Monitoring", target: 24, suffix: "x7", variant: 2 },
         { label: "Team members at launch", target: 15, suffix: "", variant: 3 },
-        { label: "Kerala districts in Phase 1", target: 10, suffix: "", variant: 4 },
+        { label: "Kerala districts in Phase 1", target: 14, suffix: "", variant: 4 },
       ],
     },
     missionVision: {

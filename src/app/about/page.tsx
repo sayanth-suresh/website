@@ -248,6 +248,7 @@ export default function AboutPage() {
   const { about } = content;
   const AT_A_GLANCE_COUNTERS = about.atAGlance.counters.map((c, idx) => ({
     ...c,
+    target: c.label === "Kerala districts in Phase 1" && c.target === 10 ? 14 : c.target,
     anim: idx % 2 === 0 ? "reveal-tilt" : "reveal-tilt-right",
   }));
   const STAND_FOR_PROMISES = about.standFor.promises;
