@@ -1,4 +1,5 @@
 import fs from "node:fs/promises";
+import os from "node:os";
 import path from "node:path";
 import {
   DEFAULT_SITE_CONTENT,
@@ -7,7 +8,10 @@ import {
 } from "@/lib/siteContentSchema";
 import { deletePrivateResume } from "@/lib/resumeStorage";
 
-const DATA_DIR = path.join(process.cwd(), "data");
+const DATA_DIR =
+  process.env.VERCEL || process.env.AWS_LAMBDA_FUNCTION_NAME
+    ? path.join(os.tmpdir(), "evion-data")
+    : path.join(process.cwd(), "data");
 const CONTENT_FILE = path.join(DATA_DIR, "site-content.json");
 const SUBMISSIONS_FILE = path.join(DATA_DIR, "submissions.json");
 
