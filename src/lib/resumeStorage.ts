@@ -2,6 +2,7 @@ import crypto from "node:crypto";
 import fs from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
+import { ensureNeonSchema, getSql, isDatabaseConfigured } from "@/lib/db";
 
 const BASE_DATA_DIR =
   process.env.VERCEL || process.env.AWS_LAMBDA_FUNCTION_NAME
@@ -83,15 +84,34 @@ export async function savePrivateResume(file: File): Promise<StoredResumeInfo> {
     throw new Error("Resume file content does not match PDF, DOC, or DOCX format.");
   }
 
-  await fs.mkdir(RESUME_DIR, { recursive: true });
   const storedId = `res_${Date.now()}_${crypto.randomBytes(6).toString("hex")}${rawExt}`;
+  const safeOriginalName =
+    path.basename(file.name).replace(/[^a-zA-Z0-9._ -]/g, "_").slice(0, 120) ||
+    `resume${rawExt}`;
+  const mime = getResumeMimeType(storedId);
+
+  if (isDatabaseConfigured()) {
+    await ensureNeonSchema();
+    const sql = getSql();
+    const hexData = `\\x${buf.toString("hex")}`;
+    await sql`
+      INSERT INTO evion_resumes (stored_id, original_name, mime, size_bytes, data)
+      VALUES (${storedId}, ${safeOriginalName}, ${mime}, ${buf.length}, ${hexData}::bytea)
+    `;
+    return {
+      storedId,
+      originalName: safeOriginalName,
+      sizeBytes: buf.length,
+    };
+  }
+
+  await fs.mkdir(RESUME_DIR, { recursive: true });
   const targetPath = resolveSafeResumePath(storedId);
   if (!targetPath) {
     throw new Error("Invalid resume storage path.");
   }
 
   await fs.writeFile(targetPath, buf);
-  const safeOriginalName = path.basename(file.name).replace(/[^a-zA-Z0-9._ -]/g, "_").slice(0, 120) || `resume${rawExt}`;
   return {
     storedId,
     originalName: safeOriginalName,
@@ -100,11 +120,34 @@ export async function savePrivateResume(file: File): Promise<StoredResumeInfo> {
 }
 
 export async function readPrivateResume(storedId: string): Promise<{ buffer: Buffer; mime: string; safeName: string } | null> {
+  const cleanId = path.basename(storedId);
+  if (!SAFE_STORED_ID_RE.test(cleanId)) return null;
+
+  if (isDatabaseConfigured()) {
+    try {
+      await ensureNeonSchema();
+      const sql = getSql();
+      const rows = (await sql`
+        SELECT encode(data, 'base64') AS b64, mime, original_name
+        FROM evion_resumes
+        WHERE stored_id = ${cleanId}
+        LIMIT 1
+      `) as Array<{ b64: string; mime: string; original_name: string }>;
+      if (rows.length === 0 || !rows[0]?.b64) return null;
+      return {
+        buffer: Buffer.from(rows[0].b64, "base64"),
+        mime: rows[0].mime || getResumeMimeType(cleanId),
+        safeName: rows[0].original_name || cleanId,
+      };
+    } catch {
+      return null;
+    }
+  }
+
   const targetPath = resolveSafeResumePath(storedId);
   if (!targetPath) return null;
   try {
     const buffer = await fs.readFile(targetPath);
-    const cleanId = path.basename(targetPath);
     return {
       buffer,
       mime: getResumeMimeType(cleanId),
@@ -116,6 +159,20 @@ export async function readPrivateResume(storedId: string): Promise<{ buffer: Buf
 }
 
 export async function deletePrivateResume(storedId: string): Promise<void> {
+  const cleanId = path.basename(storedId);
+  if (!SAFE_STORED_ID_RE.test(cleanId)) return;
+
+  if (isDatabaseConfigured()) {
+    try {
+      await ensureNeonSchema();
+      const sql = getSql();
+      await sql`DELETE FROM evion_resumes WHERE stored_id = ${cleanId}`;
+    } catch {
+      // Ignore cleanup errors
+    }
+    return;
+  }
+
   const targetPath = resolveSafeResumePath(storedId);
   if (!targetPath) return;
   try {
