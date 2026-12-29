@@ -96,16 +96,11 @@ export async function proxy(request: NextRequest) {
     return applyAdminSecurityHeaders(res, true);
   }
 
-  // Hide /admin from anyone who hasn't entered via the secret portal URL or signed in
+  // Always hide /admin — only SECRET_ADMIN_PATH (/evion-portal-8x4k) serves the admin portal
   if (pathname === "/admin" || (pathname.startsWith("/admin/") && !isApi)) {
-    const hasGate = request.cookies.get(ADMIN_GATE_COOKIE)?.value === "1";
-    const token = request.cookies.get(ADMIN_COOKIE_NAME)?.value;
-    const session = await verifySessionToken(token);
-    if (!hasGate && !session) {
-      const notFoundUrl = request.nextUrl.clone();
-      notFoundUrl.pathname = "/404";
-      return NextResponse.rewrite(notFoundUrl, { status: 404 });
-    }
+    const notFoundUrl = request.nextUrl.clone();
+    notFoundUrl.pathname = "/404";
+    return NextResponse.rewrite(notFoundUrl, { status: 404 });
   }
 
   // Cryptographically verify admin session cookie before reaching /api/admin/*
