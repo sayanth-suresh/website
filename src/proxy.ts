@@ -3,6 +3,8 @@ import { ADMIN_COOKIE_NAME, verifySessionToken } from "@/lib/adminAuth";
 import { logSecurityEvent } from "@/lib/securityLog";
 
 const MUTATING_METHODS = new Set(["POST", "PUT", "PATCH", "DELETE"]);
+const SECRET_ADMIN_PATH = process.env.ADMIN_SECRET_PATH || "/evion-portal-8x4k";
+const ADMIN_GATE_COOKIE = "evion_admin_gate";
 
 const isDev = process.env.NODE_ENV !== "production";
 
@@ -79,6 +81,33 @@ export async function proxy(request: NextRequest) {
     }
   }
 
+  // Secret hidden admin portal URL -> rewrites to /admin and sets gate cookie
+  if (pathname === SECRET_ADMIN_PATH) {
+    const rewriteUrl = request.nextUrl.clone();
+    rewriteUrl.pathname = "/admin";
+    const res = NextResponse.rewrite(rewriteUrl);
+    res.cookies.set(ADMIN_GATE_COOKIE, "1", {
+      httpOnly: true,
+      sameSite: "lax",
+      secure: process.env.NODE_ENV === "production",
+      path: "/",
+      maxAge: 60 * 60 * 12,
+    });
+    return applyAdminSecurityHeaders(res, true);
+  }
+
+  // Hide /admin from anyone who hasn't entered via the secret portal URL or signed in
+  if (pathname === "/admin" || (pathname.startsWith("/admin/") && !isApi)) {
+    const hasGate = request.cookies.get(ADMIN_GATE_COOKIE)?.value === "1";
+    const token = request.cookies.get(ADMIN_COOKIE_NAME)?.value;
+    const session = await verifySessionToken(token);
+    if (!hasGate && !session) {
+      const notFoundUrl = request.nextUrl.clone();
+      notFoundUrl.pathname = "/404";
+      return NextResponse.rewrite(notFoundUrl, { status: 404 });
+    }
+  }
+
   // Cryptographically verify admin session cookie before reaching /api/admin/*
   if (pathname.startsWith("/api/admin")) {
     const token = request.cookies.get(ADMIN_COOKIE_NAME)?.value;
@@ -100,5 +129,5 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/admin", "/admin/:path*", "/api/admin/:path*"],
+  matcher: ["/admin", "/admin/:path*", "/api/admin/:path*", "/evion-portal-8x4k"],
 };
