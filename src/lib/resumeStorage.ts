@@ -1,8 +1,14 @@
 import crypto from "node:crypto";
 import fs from "node:fs/promises";
+import os from "node:os";
 import path from "node:path";
 
-export const RESUME_DIR = path.resolve(process.cwd(), "data", "resumes");
+const BASE_DATA_DIR =
+  process.env.VERCEL || process.env.AWS_LAMBDA_FUNCTION_NAME
+    ? path.join(os.tmpdir(), "evion-data")
+    : path.resolve(process.cwd(), "data");
+
+export const RESUME_DIR = path.join(BASE_DATA_DIR, "resumes");
 export const MAX_RESUME_BYTES = 5 * 1024 * 1024; // 5 MB
 export const ALLOWED_RESUME_EXTS = new Set([".pdf", ".doc", ".docx"]);
 export const SAFE_STORED_ID_RE = /^res_\d+_[a-f0-9]{12}\.(pdf|doc|docx)$/;
