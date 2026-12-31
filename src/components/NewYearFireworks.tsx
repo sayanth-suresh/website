@@ -181,11 +181,77 @@ export default function NewYearFireworks() {
       }`}
     >
       <canvas ref={canvasRef} className="w-full h-full block" />
-      <div className="absolute top-22 sm:top-24 left-1/2 -translate-x-1/2 px-5 py-2 rounded-full bg-[#06283d]/90 border border-[#7ee3ce]/45 text-white shadow-[0_12px_32px_rgba(6,40,61,0.35)] backdrop-blur-md flex items-center gap-2 whitespace-nowrap">
-        <span className="text-sm sm:text-base">🎆</span>
-        <span className="font-display font-black text-xs sm:text-sm uppercase tracking-[0.16em] text-[#7ee3ce]">
+      <style>{`
+        @keyframes nyFadeSlide {
+          0% {
+            opacity: 0;
+            transform: translate(-50%, -10px);
+          }
+          100% {
+            opacity: 1;
+            transform: translate(-50%, 0);
+          }
+        }
+        @keyframes nyShimmer {
+          0% {
+            background-position: 0% 50%;
+          }
+          100% {
+            background-position: 200% 50%;
+          }
+        }
+        @keyframes nyFloat {
+          0%, 100% {
+            margin-top: 0px;
+          }
+          50% {
+            margin-top: -4px;
+          }
+        }
+        @keyframes nyGlow {
+          0%, 100% {
+            box-shadow: 0 10px 25px rgba(6, 40, 61, 0.35), 0 0 0 1px rgba(126, 227, 206, 0.35);
+          }
+          50% {
+            box-shadow: 0 14px 32px rgba(0, 180, 216, 0.45), 0 0 16px rgba(126, 227, 206, 0.55);
+          }
+        }
+        @keyframes nySheen {
+          0% {
+            transform: translateX(-140%) skewX(-20deg);
+          }
+          100% {
+            transform: translateX(260%) skewX(-20deg);
+          }
+        }
+        .ny-banner-in {
+          animation:
+            nyFadeSlide 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards,
+            nyFloat 2.4s ease-in-out 0.55s infinite,
+            nyGlow 2.2s ease-in-out infinite;
+        }
+        .ny-sheen {
+          animation: nySheen 2.4s ease-in-out infinite;
+        }
+        .ny-shimmer-text {
+          background: linear-gradient(90deg, #ffffff 0%, #7ee3ce 35%, #ffd166 55%, #ffffff 100%);
+          background-size: 200% auto;
+          -webkit-background-clip: text;
+          background-clip: text;
+          color: transparent;
+          animation: nyShimmer 2.8s linear infinite;
+        }
+      `}</style>
+      <div className="ny-banner-in overflow-hidden absolute top-20 sm:top-24 left-1/2 -translate-x-1/2 px-4 py-1.5 rounded-full bg-[#06283d]/90 border border-[#7ee3ce]/35 backdrop-blur-md shadow-lg flex items-center gap-2 whitespace-nowrap">
+        <span
+          aria-hidden="true"
+          className="ny-sheen pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/20 to-transparent"
+        />
+        <span className="w-1.5 h-1.5 rounded-full bg-[#ffd166] animate-ping" />
+        <span className="ny-shimmer-text font-sans font-bold text-xs sm:text-sm tracking-wide">
           Happy New Year 2027
         </span>
+        <span className="w-1.5 h-1.5 rounded-full bg-[#7ee3ce] animate-pulse" />
       </div>
     </div>
   );
