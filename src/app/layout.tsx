@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import Script from "next/script";
 import "./globals.css";
 import SmoothScroll from "@/components/SmoothScroll";
+import NewYearFireworks from "@/components/NewYearFireworks";
 import { SiteContentProvider } from "@/components/SiteContentProvider";
 import { CookieConsentProvider } from "@/components/CookieConsent";
 import { getSiteContent } from "@/lib/contentStore";
@@ -163,6 +164,7 @@ export default async function RootLayout({
         />
         <SiteContentProvider initialContent={initialContent}>
           <CookieConsentProvider>
+            <NewYearFireworks />
             <SmoothScroll>{children}</SmoothScroll>
           </CookieConsentProvider>
         </SiteContentProvider>
