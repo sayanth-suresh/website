@@ -1451,9 +1451,9 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
       },
       {
         store: "App Store",
-        subtitle: "iOS App",
-        href: "#app-store",
-        status: "Coming soon",
+        subtitle: "DOWNLOAD ON THE",
+        href: "https://apps.apple.com/in/app/evion-charging/id6836651522",
+        status: "Live",
       },
     ],
   },

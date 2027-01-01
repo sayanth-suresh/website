@@ -17,7 +17,12 @@ const DEFAULT_STORES: AppStoreLinkConfig[] = [
     href: "https://play.google.com/store/apps/details?id=com.namp.evion",
     status: "Live",
   },
-  { store: "App Store", subtitle: "COMING SOON ON", href: "", status: "Coming soon" },
+  {
+    store: "App Store",
+    subtitle: "DOWNLOAD ON THE",
+    href: "https://apps.apple.com/in/app/evion-charging/id6836651522",
+    status: "Live",
+  },
 ];
 
 function GooglePlayIcon() {
@@ -75,8 +80,10 @@ export default function StoreBadges({
         {stores.map((item) => {
           const isApple = item.store.toLowerCase().includes("app");
           const resolvedHref =
-            !isApple && (!item.href || !item.href.startsWith("http"))
-              ? "https://play.google.com/store/apps/details?id=com.namp.evion"
+            !item.href || !item.href.startsWith("http")
+              ? isApple
+                ? "https://apps.apple.com/in/app/evion-charging/id6836651522"
+                : "https://play.google.com/store/apps/details?id=com.namp.evion"
               : item.href;
           const isLiveLink = Boolean(resolvedHref && resolvedHref.startsWith("http"));
           const eyebrow = isLiveLink
